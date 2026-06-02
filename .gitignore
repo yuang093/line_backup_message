@@ -1,0 +1,47 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+
+# === 虛擬環境 ===
+venv/
+env/
+.venv/
+
+# === 執行產出（勿上傳）===
+line_backup.db
+*.db
+license.dat
+.env
+
+# === PyInstaller ===
+*.spec
+build/
+dist/
+
+# === 文件與工具腳本 ===
+功能確認清單.txt
+功能確認清單.pdf
+LINE訊息備份系統_功能確認清單_V2.pdf
+啟動方式.txt
+debug.txt
+telgram.txt
+telgram2.txt
+generate_pdf.py
+generate_pdf_v2.py
+
+# === 作業系統 ===
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# === 其他 ===
+*.log
+temp*.txt
+python
+
+# === Claude Code 本機設定（勿上傳）===
+.claude/
