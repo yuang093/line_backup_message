@@ -89,7 +89,7 @@ class LINEBackupApp(CTk):
             CTkLabel(cell, text=label, font=ctk.CTkFont(size=14, weight="bold"),
                      text_color=("#ddd")).pack(pady=(8, 0))
             lbl = CTkLabel(cell, text="-", font=ctk.CTkFont(size=22, weight="bold"),
-                           text_color=("#1a3a5c"))
+                           text_color=("#ffffff"))
             lbl.pack(pady=(0, 8))
             setattr(self, f"_{key}", lbl)
 
@@ -162,21 +162,29 @@ class LINEBackupApp(CTk):
     def _refresh(self):
         if not self.winfo_exists():
             return
-        today = database.get_today_count()
-        total = database.get_message_count()
-        last = database.get_last_message()
+        try:
+            today = database.get_today_count()
+            total = database.get_message_count()
+            last = database.get_last_message()
 
-        status_txt = "執行中" if self._monitor_running else "已停止"
-        self._status.configure(text=status_txt)
-        self._status.configure(text_color=("#27ae60" if self._monitor_running else "#c0392b"))
-        self._today_msg.configure(text=str(today))
-        self._total_msg.configure(text=str(total))
-        self._tg.configure(text="正常" if telegram_notifier.is_configured() else "未設定")
+            status_txt = "執行中" if self._monitor_running else "已停止"
+            self._status.configure(text=status_txt)
+            self._status.configure(text_color=("#27ae60" if self._monitor_running else "#c0392b"))
+            self._today_msg.configure(text=str(today))
+            self._total_msg.configure(text=str(total))
+            self._tg.configure(text="正常" if telegram_notifier.is_configured() else "未設定")
 
-        if last and last.get("timestamp"):
-            self._last_msg.configure(text=last["timestamp"].split(" ")[1])
-        else:
-            self._last_msg.configure(text="-")
+            if last and last.get("timestamp"):
+                ts_str = str(last["timestamp"])
+                time_part = ts_str.split(" ")[1] if " " in ts_str else ts_str
+                self._last_msg.configure(text=time_part)
+                print(f"[UI] _refresh OK: 今日={today} 總計={total} time={time_part}")
+            else:
+                self._last_msg.configure(text="--")
+                print(f"[UI] _refresh: last=None")
+        except Exception as e:
+            print(f"[UI] _refresh 錯誤：{e}")
+            import traceback; traceback.print_exc()
 
         if _showing_activity_log:
             self._update_activity_log()
